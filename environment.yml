@@ -1,0 +1,12 @@
+name: modelo_stadistico_simple
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - numpy=2.3.4
+  - scipy=1.16.2
+  - scikit-learn=1.7.2
+  - matplotlib=3.8.2
+  - pip:
+    - -r requirements.txt

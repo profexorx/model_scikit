@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: |
+        python -m venv .venv
+        & .venv\Scripts\Activate.ps1; python -m pip install --upgrade pip setuptools wheel
+        & .venv\Scripts\Activate.ps1; python -m pip install -r requirements.txt
+    - name: Run tests
+      run: |
+        & .venv\Scripts\Activate.ps1; python -m pytest -q
